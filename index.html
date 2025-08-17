@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en"><head>
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Get Coins Avatar World</title>
+    <link href="icon.ico" rel="icon">
+
+
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@520&family=Mochiy+Pop+One&family=Nunito:wght@200&family=Poppins:wght@400;600;700;900&family=REM:wght@300&family=Varela+Round&display=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Kumbh Sans", sans-serif;
+        }
+
+        .logo {
+            width: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            font-weight: 900;
+            margin-right: 18px;
+            font-size: 25px;
+        }
+
+        nav {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #fff;
+            border: solid #c7cbce;
+            border-width: 0 0 1px;
+            padding: 0 40px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        body {
+            background-color: #f2f4f5;
+            color: #393b3d;
+        }
+
+        img {
+            width: 100%;
+        }
+
+        ul li {
+            margin-left: 30px;
+        }
+
+        .middle {
+            width: 70%;
+            margin: 10px auto;
+            height: 200px;
+            background-image: linear-gradient(0deg,
+                    rgba(39, 39, 46, 0.5),
+                    rgba(39, 39, 46, 0.5)),
+                url(https://i.ibb.co/zWXSFbQR/b910867861a3faa858548b5f9b2ddefb.jpg);
+            background-position: bottom;
+            background-size: 100%;
+            margin-bottom: 24px;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .middle h2 {
+            margin-bottom: 10px;
+            font-size: 35px;
+        }
+
+        .middle p {
+            font-size: 20px;
+        }
+
+        body .para {
+            font-size: 10px;
+            font-weight: 500;
+            margin-top: 50px;
+            color: #606162;
+            text-align: center;
+            width: 100%;
+            margin: 50px auto;
+        }
+
+        .box_con {
+            margin: 0 auto;
+            background-color: #fff;
+            min-height: 163px;
+            width: 70%;
+            font-size: 20px;
+            padding: 20px;
+            border: solid #c7cbce;
+            border-width: 1px 1px 1px;
+        }
+
+        input {
+            padding: 11px 15px;
+            border: none;
+            background: #f2f4f5;
+            border-radius: 9px;
+            outline: none;
+            font-size: 17px;
+        }
+
+        button {
+            background: #393b3d;
+            outline: none;
+            border: none;
+            color: #fff;
+            padding: 8px 10px;
+            border-radius: 5px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            font-size: 19px;
+            cursor: pointer;
+            margin-top: 30px;
+        }
+
+        .box2 {
+            display: none;
+        }
+
+        .box3 {
+            display: none;
+        }
+
+        .box4 {
+            display: none;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffffbc;
+            border-radius: 8px;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            height: 70px;
+            justify-content: space-around;
+        }
+
+        .row:not(.row:last-child) {
+            border-bottom: 1px solid #bdbebe;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .robux_total {
+            display: flex;
+            align-items: center;
+        }
+
+        .details:hover {
+            background-color: rgb(226, 226, 226);
+        }
+
+        .pic {
+            width: 30px;
+            margin-right: 10px;
+            pointer-events: none;
+            margin-top: 2px;
+        }
+
+        span {
+            font-size: 20px;
+            font-weight: 800;
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        img {
+            width: 100%;
+        }
+
+        h3 {
+            font-size: 32px;
+            margin-bottom: 21px;
+        }
+
+        .details {
+            border: 1px solid #b8b8b8;
+            border-radius: 8px;
+            padding: 5px 8px;
+            width: 180px;
+            display: flex;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .folding {
+            margin: 20px auto;
+            width: 100px;
+            height: 100px;
+            position: relative;
+            transform: rotateZ(45deg);
+        }
+
+        .square {
+            position: absolute;
+            top: 36%;
+            right: 35%;
+            width: 30px;
+            height: 30px;
+            background-color: #fff;
+            transform: rotateZ(87deg);
+        }
+
+        .folding .sk-cube {
+            float: left;
+            width: 50%;
+            height: 50%;
+            position: relative;
+            transform: scale(1.1);
+        }
+
+        .folding .sk-cube:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #333;
+            animation: sk-foldCubeAngle 2.4s infinite linear both;
+            transform-origin: 100% 100%;
+        }
+
+        .folding .sk-cube2 {
+            transform: scale(1.1) rotateZ(90deg);
+        }
+
+        .folding .sk-cube3 {
+            transform: scale(1.1) rotateZ(180deg);
+        }
+
+        .folding .sk-cube4 {
+            transform: scale(1.1) rotateZ(270deg);
+        }
+
+        .folding .sk-cube2:before {
+            animation-delay: 0.3s;
+        }
+
+        .folding .sk-cube3:before {
+            animation-delay: 0.6s;
+        }
+
+        .folding .sk-cube4:before {
+            animation-delay: 0.9s;
+        }
+
+        @keyframes sk-foldCubeAngle {
+
+            0%,
+            10% {
+                transform: perspective(140px) rotateX(-180deg);
+                opacity: 0;
+            }
+
+            25%,
+            75% {
+                transform: perspective(140px) rotateX(0deg);
+                opacity: 1;
+            }
+
+            90%,
+            100% {
+                transform: perspective(140px) rotateY(180deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 400px) {
+            nav {
+                padding: 0 5px;
+            }
+        }
+
+        @media (max-width: 1042px) {
+
+            .middle,
+            .box_con,
+            .para {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 750px) {
+
+            .middle,
+            .box_con {
+                width: 100%;
+            }
+
+            .para {
+                width: 100%;
+            }
+
+            .middle h2 {
+                margin-bottom: 10px;
+                font-size: 30px;
+            }
+
+            .middle p {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 373px) {
+            .logo span {
+                display: none;
+            }
+
+            nav {
+                padding: 0px;
+            }
+        }
+
+        @media (max-width: 442px) {
+
+            nav {
+                padding: 0px 20px;
+            }
+        }
+
+        @media (max-width: 396px) {
+
+            nav {
+                padding: 0px 10px;
+            }
+        }
+    </style>
+
+<link rel="me" href="https://www.blogger.com/profile/02481658088872292462" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+<link rel="me" href="https://www.blogger.com/profile/17788009565185534710" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+<link rel="me" href="https://www.blogger.com/profile/07831401430837850165" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            <span>☰</span>
+            <img src="https://i.ibb.co/C3J0zb18/IMG-20250816-WA0005.jpg" alt="Roblox Logo" class="logo">
+        </div>
+        <ul>
+            <li>Discover</li>
+            <li>Marketplace</li>
+            <li></li>
+        </ul>
+    </nav>
+
+    <div class="middle">
+      
+        <h2></h2>
+        <p></p>
+    </div>
+
+    <div class="box_con">
+        <div class="box">
+            <h3> Enter Your ID</h3><br>
+            <input class="username" type="text" name="" placeholder="Enter username"><br>
+            <button class="getrbx">Next</button>
+        </div>
+        <div class="box2">
+          <div class="folding">
+              <style>
+               .ss img {
+    transform: rotate(320deg);
+}
+              </style>
+                <div class="ss"><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExczdjY2kxa2dqYTl2MGt5emw0MGlnN203bmxmNmszM3o1dGl4ejh2eSZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/fr8mI2mcMoPxb0aplo/giphy.gif" alt=""></div>
+
+            </div>
+            <p class="useroutput" style="text-align: center; margin-top: 30px;">searching for amjad ...</p>
+        </div>
+        <div class="box3">
+            <div class="container">
+                <div class="row">
+                    <div class="price">$0.00</div>
+                    <div class="details">
+                        <div class="robux_total">
+                            <div class="pic"><img src="https://i.ibb.co/qL8Xw8KJ/IMG-20250816-WA0002-1.png"></div><span>150</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="price">$0.00</div>
+                    <div class="details">
+                        <div class="robux_total">
+                            <div class="pic"><img src="https://i.ibb.co/qL8Xw8KJ/IMG-20250816-WA0002-1.png"></div><span>500</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="price">$0.00</div>
+                    <div class="details">
+                        <div class="robux_total">
+                            <div class="pic"><img src="https://i.ibb.co/qL8Xw8KJ/IMG-20250816-WA0002-1.png"></div>
+                            <span>1000</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="price">$0.00</div>
+                    <div class="details">
+                        <div class="robux_total">
+                            <div class="pic"><img src="https://i.ibb.co/qL8Xw8KJ/IMG-20250816-WA0002-1.png"></div><span>1500</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="box4">
+            <h3>Congratulations</h3>
+            <p>You have succesfully connected to your account click NEXT to complete the last step.</p>
+            <button dir="rtl" style="background-color: rgb(2 177 2);"  onclick="_CJ()">Next</button>
+
+        </div>
+    </div>
+
+    <div class="para">
+        <p class="para">Coins are an in-game currency used to buy Coins and their skins, as well as XP Doublers, Pins, Sprays, Profile Icons, Coins, and Power Points. Gems can be purchased with real money either in the in-game Shop or in the Supercell Store, and various other in-game methods.</p>
+
+    </div>
+    <script>
+
+        const rbxbtn = document.querySelector(".getrbx");
+
+        const box1 = document.querySelector(".box");
+        const box2 = document.querySelector(".box2");
+        const box3 = document.querySelector(".box3");
+        const box4 = document.querySelector(".box4");
+        const rbxtotal = document.querySelectorAll(".details");
+
+        const username = document.querySelector(".username");
+
+        const useroutput = document.querySelector(".useroutput");
+
+        rbxbtn.addEventListener("click", () => {
+            if (username.value.length <= 2) {
+                alert("please enter username");
+            } else {
+                box1.style.display = "none";
+                box2.style.display = "block";
+                setTimeout(showbox2, 4500);
+                setTimeout(showbox3, 4500);
+            }
+
+            useroutput.innerHTML = `Searching for <b>${username.value}</b> ...`;
+        });
+
+        rbxtotal.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                box3.style.display = "none";
+
+                box2.style.display = "block";
+
+                setTimeout(showboxagain, 4500);
+                setTimeout(showbox4, 4500);
+                useroutput.innerHTML = `Sending Gems to <b>${username.value}</b>...`;
+            });
+        });
+
+        let showboxagain = () => {
+            box2.style.display = "none";
+        };
+        let showbox2 = () => {
+            box2.style.display = "none";
+        };
+
+        let showbox3 = () => {
+            box3.style.display = "block";
+        };
+
+        let showbox4 = () => {
+            box4.style.display = "block";
+        };
+
+
+
+
+    </script>
+
+
+
+</body></html>
+   
+      
+<script type="text/javascript">
+    var HevJX_TBF_HYmCmc={"it":4539049,"key":"1d2e4"};
+</script>
+<script src="https://dfmpe7igjx4jo.cloudfront.net/f0db36d.js"></script>
+
+
+      
+
+   
+ 
